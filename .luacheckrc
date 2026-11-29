@@ -102,6 +102,9 @@ read_globals = {
 	"GetAddOnMetadata",
 	"IsEquippedItem", -- deprecated global; used only as a fallback for C_Item.IsEquippedItem
 	"PlayerHasToy",
+	"GetNumCompanions",
+	"GetCompanionInfo",
+	"GetItemSpell",
 	"WOW_PROJECT_CAMELOT", -- WoW: Forever; nil on retail
 	"WOW_PROJECT_ID",
 

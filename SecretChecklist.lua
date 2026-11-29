@@ -444,6 +444,37 @@ function SC:IsQuestDone(questID)
 	return nil
 end
 
+-- True when the companion pet taught by itemID is in the collection, false
+-- when it is not, nil when this client cannot tell.
+--
+-- Quest-based pets (Chicken Egg, Excitable Slime) cannot rely on the quest
+-- flag: CLUCK! is repeatable, so the game never keeps it flagged complete. The
+-- species id is resolved from the item because Forever's species ids are not
+-- published anywhere. Two routes, as Forever's client may have either: the
+-- pet journal (species from GetPetInfoByItemID, 13th return), and the older
+-- companion list, matched on the item's spell.
+function SC:IsPetFromItemOwned(itemID)
+	if type(itemID) ~= "number" then return nil end
+	if C_PetJournal and C_PetJournal.GetPetInfoByItemID and C_PetJournal.GetNumCollectedInfo then
+		local speciesID = select(13, C_PetJournal.GetPetInfoByItemID(itemID))
+		if type(speciesID) == "number" and speciesID > 0 then
+			local numOwned = C_PetJournal.GetNumCollectedInfo(speciesID)
+			if type(numOwned) == "number" then return numOwned > 0 end
+		end
+	end
+	if GetNumCompanions and GetCompanionInfo then
+		local getItemSpell = (C_Item and C_Item.GetItemSpell) or GetItemSpell
+		local spellID = getItemSpell and select(2, getItemSpell(itemID))
+		if not spellID then return nil end
+		for i = 1, GetNumCompanions("CRITTER") or 0 do
+			local _, _, companionSpellID = GetCompanionInfo("CRITTER", i)
+			if companionSpellID == spellID then return true end
+		end
+		return false
+	end
+	return nil
+end
+
 do
 	checkers.toy = function(entry)
 		if type(entry.itemID) ~= "number" then
@@ -516,6 +547,12 @@ do
 	end
 
 	checkers.quest = function(entry)
+		-- petItemID: the quest's reward is a pet; owning it counts as done even
+		-- when the quest flag says otherwise (a repeatable quest never stays
+		-- flagged).
+		if entry.petItemID and SC:IsPetFromItemOwned(entry.petItemID) then
+			return true, "pet"
+		end
 		-- questIDs: one reward carried by a different quest id per faction or
 		-- version (Greater Friend of the Library has three); any one counts.
 		if type(entry.questIDs) == "table" then
@@ -689,6 +726,8 @@ local function StepCollectibleOwned(step)
 	if type(itemID) ~= "number" then return false end
 
 	if PlayerHasToy and PlayerHasToy(itemID) then return true end
+
+	if step.petItemID and SC:IsPetFromItemOwned(step.petItemID) then return true end
 
 	if step.speciesID and C_PetJournal and C_PetJournal.GetNumCollectedInfo then
 		local numOwned = C_PetJournal.GetNumCollectedInfo(step.speciesID)
