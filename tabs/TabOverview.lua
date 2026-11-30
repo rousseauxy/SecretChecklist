@@ -293,7 +293,17 @@ function SC:BuildOverviewPanel(frame, L)
 				end
 			elseif entry.kind == "quest" and entry.questID then
 				GameTooltip:SetText(SC:GetEntryName(entry), 1, 1, 1)
-				local completed = SC:IsQuestDone(entry.questID)
+				-- Same cached answer as the icon and the counters: a quest entry can
+				-- also complete through its reward pet (petItemID), which the bare
+				-- quest flag never sees -- the pet journal is account-wide, the
+				-- quest flag is per character.
+				local status = SC:GetEntryStatus(entry)
+				local completed
+				if status == "collected" then
+					completed = true
+				elseif status == "missing" then
+					completed = false
+				end
 				if completed ~= nil then
 					local statusText = completed and (L["TOOLTIP_COMPLETED"] or "Completed") or (L["TOOLTIP_NOT_COMPLETED"] or "Not completed")
 					GameTooltip:AddLine(statusText, completed and 0 or 1, completed and 1 or 0, 0)
