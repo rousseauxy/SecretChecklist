@@ -977,7 +977,7 @@ T["The dead guard still offers the quest. It is an instant turn-in: accept it an
 T["About halfway down the grave area of the Graveyard wing, on the left inside a fenced area."] = ""
 T["With all four Echoes in your bags, use each at its statue in this order: Warrior Statue: Swamp Echo. Mage Statue: Arathi Echo. Paladin Statue: Theramore Echo. Priest Statue: Graveyard Echo."] = ""
 T["Appears in the middle of the room once every statue is done. Needs a Campfire nearby to raise it."] = ""
-T["Alliance only. Target a chicken and /chicken at it, repeatedly (a macro helps): it can take many tries before the chicken offers the quest. The Southshore farms in Hillsbrad have several."] = ""
+T["Alliance only. Target a chicken and /chicken at it, repeatedly (a macro helps): it can take many tries before the chicken offers the quest. There are chickens right next to Farmer Saldean in Westfall @ 56.2, 31.8, where you buy the feed."] = ""
 T["Westfall, Saldean's Farm @ 56.0, 31.2."] = ""
 T["Return to the same chicken that gave you the quest, target it and /chicken (not /cheer, whatever the quest text says). Wait a few seconds for the question mark, then give it the feed. It lays the Chicken Egg and runs off: pick up the egg."] = ""
 T["Horde only. Boyle @ 55.5, 64.1."] = ""
