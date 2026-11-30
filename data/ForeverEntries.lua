@@ -126,26 +126,27 @@ SC.entries = {
 		{ label = "Loot the glowing object — Scarlet Banner", itemID = 278030, note = "Appears in the middle of the room once every statue is done. Needs a Campfire nearby to raise it." },
 	  },
 	},
-	-- The Chicken Egg teaches a companion, but the pet checker needs a species
-	-- id that is not confirmed for Forever yet; completing CLUCK! is what
-	-- awards the egg, so the quest is the reliable signal.
-	{ name = "Chicken Egg", kind = "quest", questID = 3861, itemID = 11110,
+	-- The Chicken Egg teaches a companion. CLUCK! is repeatable, so its quest
+	-- flag does not stay set: owning the pet (petItemID) is what marks it
+	-- done. Its Forever species id is not published, so it is resolved from
+	-- the item.
+	{ name = "Chicken Egg", kind = "quest", questID = 3861, itemID = 11110, petItemID = 11110,
 	  source = "Alliance only. Befriend a farm chicken with /chicken and feed it for the CLUCK! quest; the reward is the Chicken Egg companion.",
 	  guideURL = "https://www.wowhead.com/forever/quest=3861/cluck",
 	  steps = {
-		{ label = "/chicken at a farm chicken until it offers CLUCK!", onQuestID = 3861, note = "Alliance only. Target a chicken and /chicken at it, repeatedly (a macro helps): it can take many tries before the chicken offers the quest. The Southshore farms in Hillsbrad have several.", waypoint = { mapID = 1424, x = 0.504, y = 0.546 } },
+		{ label = "/chicken at a farm chicken until it offers CLUCK!", onQuestID = 3861, note = "Alliance only. Target a chicken and /chicken at it, repeatedly (a macro helps): it can take many tries before the chicken offers the quest. There are chickens right next to Farmer Saldean in Westfall @ 56.2, 31.8, where you buy the feed.", waypoint = { mapID = 1436, x = 0.562, y = 0.318 } },
 		{ label = "Buy Special Chicken Feed from Farmer Saldean", itemID = 11109, note = "Westfall, Saldean's Farm @ 56.0, 31.2.", waypoint = { mapID = 1436, x = 0.560, y = 0.312 } },
-		{ label = "CLUCK! — /chicken again, then hand over the feed", questID = 3861, itemID = 11110, note = "Return to the same chicken that gave you the quest, target it and /chicken (not /cheer, whatever the quest text says). Wait a few seconds for the question mark, then give it the feed. It lays the Chicken Egg and runs off: pick up the egg." },
+		{ label = "CLUCK! — /chicken again, then hand over the feed", questID = 3861, itemID = 11110, petItemID = 11110, note = "Return to the same chicken that gave you the quest, target it and /chicken (not /cheer, whatever the quest text says). Wait a few seconds for the question mark, then give it the feed. It lays the Chicken Egg and runs off: pick up the egg." },
 	  },
 	},
 
-	{ name = "Excitable Slime", kind = "quest", questID = 97583, itemID = 275682,
+	{ name = "Excitable Slime", kind = "quest", questID = 97583, itemID = 275682, petItemID = 275682,
 	  source = "Horde only. Dance with a slime in the Undercity canal and feed it sludge for the WRIGGLE. quest; the reward is the Excitable Slime companion.",
 	  guideURL = "https://warcraft-secrets.com/guides/excitable-slime",
 	  steps = {
 		{ label = "Buy Nutritious Slime Sludge from Boyle — Undercity", itemID = 278265, note = "Horde only. Boyle @ 55.5, 64.1.", waypoint = { mapID = 1458, x = 0.555, y = 0.641 } },
 		{ label = "/dance at an Excitable Slime in the canal", onQuestID = 97583, note = "Target a slime in the canal sludge and /dance at it, repeatedly, until chat says it wriggles in place while facing you. Stand on the edge, not in the sludge: you can't dance while swimming." },
-		{ label = "WRIGGLE. — inspect the slime and hand it straight back", questID = 97583, itemID = 275682, note = "Click the slime to accept WRIGGLE., then turn it in to receive the Excitable Slime pet." },
+		{ label = "WRIGGLE. — inspect the slime and hand it straight back", questID = 97583, itemID = 275682, petItemID = 275682, note = "Click the slime to accept WRIGGLE., then turn it in to receive the Excitable Slime pet." },
 	  },
 	},
 
