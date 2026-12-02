@@ -157,7 +157,7 @@ SC.entries = {
 	  source = "Find books across Azeroth and donate them to the library. 10 books: Friend of the Library. 20 books: Greater Friend of the Library.",
 	  guideURL = "https://www.wowhead.com/forever/guide/library-book-locations-and-rewards",
 	  steps = {
-		{ label = "Where to donate", note = "Hand each book in as its own quest. Alliance: Garion Wendell, top of the mage tower in Stormwind. Horde: Owen Thadd in Undercity. All 40 in one route: https://www.youtube.com/watch?v=reF3hqSufkA",
+		{ label = "Where to donate", note = "Hand each book in as its own quest. If the librarian will not take a level 60 book, try the mage trainer next to them. Alliance: Garion Wendell, top of the mage tower in Stormwind. Horde: Owen Thadd in Undercity. All 40 in one route: https://www.youtube.com/watch?v=reF3hqSufkA",
 		  factionWaypoint = {
 			alliance = { mapID = 1453, x = 0.378, y = 0.802 },
 			horde    = { mapID = 1458, x = 0.734, y = 0.330 },
@@ -166,7 +166,7 @@ SC.entries = {
 		{ label = "Friend of the Library — 10 books", questID = 78150, note = "Reward: Scholarly Pendant or Erudite's Amulet." },
 		{ label = "Greater Friend of the Library — 20 books", questID = 79536, note = "Level 20+. Reward: Field Researcher's Loop or Philanthropist's Ring." },
 		{ label = "Greater Friend of the Library — 25 books", questID = 82208, note = "Level 35+. A second Greater Friend quest with its own choice of three rewards." },
-		{ label = "Greater Friend of the Library — level 50", questID = 84394, note = "Level 50+. A third Greater Friend quest with its own choice of three rewards; how many books it needs is not known yet." },
+		{ label = "Greater Friend of the Library — 35 books", questID = 84394, note = "Level 50+. A third Greater Friend quest with its own choice of three rewards." },
 		{ label = "Everyday Etiquette — Azshara", questID = 81952, itemID = 220348, note = "Solo. @ 20.7, 62.0.", waypoint = { mapID = 1447, x = 0.207, y = 0.620 } },
 		{ label = "Nar'thalas Almanac, Vol. 74 — Darkshore", questID = 78124, itemID = 209843, note = "Solo. @ 59.6, 22.2.", waypoint = { mapID = 1439, x = 0.596, y = 0.222 } },
 		{ label = "Demons and You — Desolace", questID = 79950, itemID = 215817, note = "Group. @ 55.1, 26.2.", waypoint = { mapID = 1443, x = 0.551, y = 0.262 } },
