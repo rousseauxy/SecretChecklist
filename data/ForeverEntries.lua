@@ -157,7 +157,7 @@ SC.entries = {
 	  source = "Find books across Azeroth and donate them to the library. 10 books: Friend of the Library. 20 books: Greater Friend of the Library.",
 	  guideURL = "https://www.wowhead.com/forever/guide/library-book-locations-and-rewards",
 	  steps = {
-		{ label = "Where to donate", note = "Hand each book in as its own quest. Alliance: Garion Wendell, top of the mage tower in Stormwind. Horde: Owen Thadd in Undercity. All 40 in one route: https://www.youtube.com/watch?v=reF3hqSufkA",
+		{ label = "Where to donate", note = "Hand each book in as its own quest. If the librarian will not take a level 60 book, try the mage trainer next to them. Alliance: Garion Wendell, top of the mage tower in Stormwind. Horde: Owen Thadd in Undercity. All 40 in one route: https://www.youtube.com/watch?v=reF3hqSufkA",
 		  factionWaypoint = {
 			alliance = { mapID = 1453, x = 0.378, y = 0.802 },
 			horde    = { mapID = 1458, x = 0.734, y = 0.330 },
@@ -166,7 +166,7 @@ SC.entries = {
 		{ label = "Friend of the Library — 10 books", questID = 78150, note = "Reward: Scholarly Pendant or Erudite's Amulet." },
 		{ label = "Greater Friend of the Library — 20 books", questID = 79536, note = "Level 20+. Reward: Field Researcher's Loop or Philanthropist's Ring." },
 		{ label = "Greater Friend of the Library — 25 books", questID = 82208, note = "Level 35+. A second Greater Friend quest with its own choice of three rewards." },
-		{ label = "Greater Friend of the Library — level 50", questID = 84394, note = "Level 50+. A third Greater Friend quest with its own choice of three rewards; how many books it needs is not known yet." },
+		{ label = "Greater Friend of the Library — 35 books", questID = 84394, note = "Level 50+. A third Greater Friend quest with its own choice of three rewards." },
 		{ label = "Everyday Etiquette — Azshara", questID = 81952, itemID = 220348, note = "Solo. @ 20.7, 62.0.", waypoint = { mapID = 1447, x = 0.207, y = 0.620 } },
 		{ label = "Nar'thalas Almanac, Vol. 74 — Darkshore", questID = 78124, itemID = 209843, note = "Solo. @ 59.6, 22.2.", waypoint = { mapID = 1439, x = 0.596, y = 0.222 } },
 		{ label = "Demons and You — Desolace", questID = 79950, itemID = 215817, note = "Group. @ 55.1, 26.2.", waypoint = { mapID = 1443, x = 0.551, y = 0.262 } },
@@ -250,11 +250,11 @@ SC.entries = {
 		  factionWaypoint = { horde = { mapID = 1440, x = 0.116, y = 0.342 }, alliance = { mapID = 1439, x = 0.436, y = 0.764 } } },
 		{ label = "Zoram Strand — speak with the Highborne Spirit", note = "With the ring equipped and the globe in your bags, a Highborne Spirit appears and sends you to the Tower of Althalaxx in Darkshore.", waypoint = { mapID = 1440, x = 0.1568, y = 0.1933 } },
 		{ label = "Narassin's Tome — Tower of Althalaxx", itemID = 282404, note = "Kill Narassin at the top of the tower for the Azsharan Key, open the strongbox behind him for the tome, then return to the Highborne Spirit.", waypoint = { mapID = 1439, x = 0.564, y = 0.265 } },
-		{ label = "Show the Hilt, Eluvi'ana and the Tome to Mordent Evenshade", questID = 98642, note = "Shen'dralas. Have Narassin's Tome in your bags when you speak with him; some players also needed the Befouled Water Globe in their bags. He names the three cleansing items below.", waypoint = { mapID = 2652, x = 0.3505, y = 0.4649 } },
+		{ label = "Show the Hilt, Eluvi'ana and the Tome to Mordent Evenshade", questID = 98642, note = "Shen'dralas. Speak with the Highborne Spirit first. If Mordent has no option to show him something, check that the Ancient Heirloom, Ancient Hilt, Eluvi'ana, Befouled Water Globe and Narassin's Tome are all in your bags. He names the three cleansing items below.", waypoint = { mapID = 2652, x = 0.3505, y = 0.4649 } },
 		{ label = "Gather the three cleansing items",
 		  substeps = {
-			{ label = "Star of Elune — Shen'dralar Vault, Feralas (4 players)", itemID = 282548, note = "Vault in the middle of the ground floor of the ogre temple in southern Feralas; ring buff needed to see it. Four players stand on the switches at 58.5, 71.0 (second floor), 57.3, 71.7, 59.7, 72.0 and 61.1, 73.6 and toggle them together; then the vault can be opened. Recommended at level 50+.", waypoint = { mapID = 1444, x = 0.585, y = 0.716 } },
-			{ label = "Abyssal Mote — Abyssal Chest underwater, Azshara", itemID = 282547, note = "Requires the quest chain ending in 'Azsharite' (starts at wowhead.com/forever/quest=2721).", waypoint = { mapID = 1447, x = 0.660, y = 0.541 } },
+			{ label = "Star of Elune — Shen'dralar Vault, Feralas (4 players)", itemID = 282548, note = "Vault in the middle of the ground floor of the ogre temple in southern Feralas; ring buff needed to see it. Four players stand on the switches at 58.5, 71.0 (second floor), 57.3, 71.7, 59.7, 72.0 and 61.1, 73.6 and toggle them together; the chat says something unlocks and the vault can be opened. The switches have a cooldown before they can be used again (switching layers skips it). Recommended at level 50+.", waypoint = { mapID = 1444, x = 0.585, y = 0.716 } },
+			{ label = "Abyssal Mote — Abyssal Chest underwater, Azshara", itemID = 282547, note = "Do the Azshara quest chain through Kirith and Loramus up to The Name of the Beast, then speak with Lord Arkkoroc, who tells you where the mote lies. Wowhead lists the chain as ending in 'Azsharite'.", waypoint = { mapID = 1447, x = 0.660, y = 0.541 } },
 			{ label = "Tears of Anguish — Lake Kel'theril, Winterspring", itemID = 282431, count = 20, note = "You need 20. They drop from Anguished and Suffering Highborne after you have talked to Mordent. Ring not required; not a guaranteed drop.", waypoint = { mapID = 1452, x = 0.536, y = 0.432 } },
 		  },
 		},
