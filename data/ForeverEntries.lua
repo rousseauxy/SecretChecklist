@@ -254,7 +254,7 @@ SC.entries = {
 		{ label = "Gather the three cleansing items",
 		  substeps = {
 			{ label = "Star of Elune — Shen'dralar Vault, Feralas (4 players)", itemID = 282548, note = "Vault in the middle of the ground floor of the ogre temple in southern Feralas; ring buff needed to see it. Four players stand on the switches at 58.5, 71.0 (second floor), 57.3, 71.7, 59.7, 72.0 and 61.1, 73.6 and toggle them together; the chat says something unlocks and the vault can be opened. The switches have a cooldown before they can be used again (switching layers skips it). Recommended at level 50+.", waypoint = { mapID = 1444, x = 0.585, y = 0.716 } },
-			{ label = "Abyssal Mote — Abyssal Chest underwater, Azshara", itemID = 282547, note = "Do the Azshara quest chain through Kirith and Loramus up to The Name of the Beast, then speak with Lord Arkkoroc, who tells you where the mote lies. Wowhead lists the chain as ending in 'Azsharite'.", waypoint = { mapID = 1447, x = 0.660, y = 0.541 } },
+			{ label = "Abyssal Mote — Abyssal Chest underwater, Azshara", itemID = 282547, note = "Do the quest chain from Petty Squabbles (Alliance) or Fall From Grace (Horde) through Kirith and Loramus up to The Name of the Beast, then speak with Lord Arkkoroc, who tells you where the mote lies. The chest is deep underwater: bring a Draught of Water Breathing unless you are a Druid, Shaman, Warlock or Undead.", waypoint = { mapID = 1447, x = 0.660, y = 0.541 } },
 			{ label = "Tears of Anguish — Lake Kel'theril, Winterspring", itemID = 282431, count = 20, note = "You need 20. They drop from Anguished and Suffering Highborne after you have talked to Mordent. Ring not required; not a guaranteed drop.", waypoint = { mapID = 1452, x = 0.536, y = 0.432 } },
 		  },
 		},
