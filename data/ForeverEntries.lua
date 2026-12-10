@@ -8,10 +8,11 @@
 -- those posts use. Run /secrets validate in the Forever client after editing:
 -- it reports any map that refuses a waypoint.
 --
--- Two of these are unsolved, so they use kind "mystery": the entry only shows
--- as collected once every step is done, and a step that the community has not
--- worked out yet is written as a note with no id. The Scarlet Banner is solved
--- but uses the same kind, because nothing else tracks a plain item.
+-- The Manual Scavenger Hunt is unsolved, so it uses kind "mystery": the entry
+-- only shows as collected once every step is done, and a step that the
+-- community has not worked out yet is written as a note with no id. The
+-- Scarlet Banner and Dawn Waker are solved but use the same kind, because
+-- nothing else tracks a plain item or a chain like theirs.
 --
 -- sequential = true marks a chain that can only be done in order: a done step
 -- then counts every step before it as done, and the entry completes on its
@@ -216,13 +217,13 @@ SC.entries = {
 	},
 
 	-- ------------------------------------------------
-	-- MYSTERIES (unsolved)
+	-- MYSTERIES (chains tracked step by step)
 	-- ------------------------------------------------
 	-- sequential: talking to NPCs leaves no trace and the globe, the cleansing
 	-- items and the Arcanum are used up later, so a done step vouches for
 	-- every step before it.
 	{ name = "Dawn Waker", kind = "mystery", sequential = true,
-	  source = "Unsolved. The rewards look like the blades Eluvi'ana and Eluvi'tor.",
+	  source = "Solved: restoring Eluvi'tor, a one-handed sword, also gives the Shen'dorei Wisp pet; Eluvi'ana comes earlier in the chain. The final step needs a 40-player raid. The wisp gains Ancient Wisdom at night elf sites across Azeroth, so there may be more to find.",
 	  guideURL = "https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough",
 	  steps = {
 		-- No questID: Coming of Age is only offered to players with Skyborne
@@ -262,7 +263,11 @@ SC.entries = {
 		{ label = "Optional: Prince Tortheldrin and the Royal Seal of Eldre'Thalas", note = "Not needed to progress; it only gives a clue. Dire Maul West (Capital Gardens). Without the seal he refuses to say more about Eluvi'ana and Eluvi'tor. Wear the Royal Seal of Eldre'Thalas (a trinket from your class book quest in Dire Maul) while you speak with him, then speak with Lorekeeper Lydros." },
 		{ label = "Craft the Arcanum of Binding", questID = 98685, itemID = 282707, note = "First complete Elven Legends (level 54+; quest 7482 Alliance, 7481 Horde) to unlock the librams; the library in Dire Maul North needs the Crescent Key from Pusillin in Dire Maul East. Then bring the Libram of Binding (drops in Dire Maul), 1 Pristine Black Diamond, 2 Large Brilliant Shard and 1 Arcane Crystal to Lorekeeper Lydros." },
 		{ label = "Use the Arcanum on the Ancient Hilt — Scrawled Note", itemID = 283387, note = "Speak with Prince Tortheldrin again for the Scrawled Note: \"As night dances on, so must day wake / To rejoin one, its pair must await / So only pure of heart may wield / Blade high or perfect dark must yield // In flames born of air it must be cast / Only then will the spirit bind at last\" (signed: L)" },
-		{ label = "UNSOLVED — the hilt and Altairus's breath", note = "Current step. Placing the Ancient Hilt in front of Altairus and having him breathe on it makes him fly away. Clicking the placed hilt with the Night Dancer in your bags channels for 10 seconds, raising the blade high. Nothing happens afterwards yet." },
+		-- No questID: a raid member may have forged Quel'Serrar long before the
+		-- rest of the chain, and in a sequential chain that would mark every
+		-- earlier step done.
+		{ label = "Quel'Serrar — one Paladin or Warrior in the raid", note = "One raid member needs Quel'Serrar, from The Forging of Quel'Serrar in Dire Maul. Datamining suggests Quel'Shalla from the Barrow Deeps raid works too; untested, because that raid's last part is timegated." },
+		{ label = "Forge Eluvi'tor — Altairus, Zephras Isle (40 players)", itemID = 284042, petItemID = 282291, note = "Do not pull Altairus yet. One player places the bound Ancient Hilt in front of him; then pull. He melees for a few seconds, breathes once and flies away. While the breath hits the hilt, the player with Eluvi'ana and the player with Quel'Serrar each click the hilt to channel (about 10 seconds). Everyone with the bound hilt can then loot Eluvi'tor, and the Shen'dorei Wisp lands in your bags. Only players who did every earlier step get the rewards.", waypoint = { mapID = 2521, x = 0.582, y = 0.246 } },
 	  },
 	},
 
