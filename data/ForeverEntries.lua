@@ -12,7 +12,8 @@
 -- only shows as collected once every step is done, and a step that the
 -- community has not worked out yet is written as a note with no id. The
 -- Scarlet Banner and Dawn Waker are solved but use the same kind, because
--- nothing else tracks a plain item or a chain like theirs.
+-- nothing else tracks a plain item or a chain like theirs; solved = true makes
+-- them read as "Not collected" until done, instead of unknown.
 --
 -- sequential = true marks a chain that can only be done in order: a done step
 -- then counts every step before it as done, and the entry completes on its
@@ -111,7 +112,7 @@ SC.entries = {
 	-- The banner is an ordinary item with no quest behind it and no kind that
 	-- tracks a plain item, so it is a sequential mystery that completes when
 	-- the banner is in your bags.
-	{ name = "Scarlet Banner", kind = "mystery", sequential = true,
+	{ name = "Scarlet Banner", kind = "mystery", sequential = true, solved = true,
 	  source = "A four-zone puzzle ending in the Scarlet Monastery Library (the Season of Discovery Pain Suppression rune). A cosmetic campsite banner. Level 33+ for the Library.",
 	  guideURL = "https://www.wowhead.com/forever/guide/collections/scarlet-banner-puzzle-locations",
 	  steps = {
@@ -222,7 +223,7 @@ SC.entries = {
 	-- sequential: talking to NPCs leaves no trace and the globe, the cleansing
 	-- items and the Arcanum are used up later, so a done step vouches for
 	-- every step before it.
-	{ name = "Dawn Waker", kind = "mystery", sequential = true,
+	{ name = "Dawn Waker", kind = "mystery", sequential = true, solved = true,
 	  source = "Solved: restoring Eluvi'tor, a one-handed sword, also gives the Shen'dorei Wisp pet; Eluvi'ana comes earlier in the chain. The final step needs a 40-player raid. The wisp gains Ancient Wisdom at night elf sites across Azeroth, so there may be more to find.",
 	  guideURL = "https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough",
 	  steps = {

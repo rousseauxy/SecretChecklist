@@ -645,6 +645,17 @@ do
 		return (subtype ~= 1), "housing"
 	end
 
+	-- An unfinished mystery reads as unknown (grey, no status line) while the
+	-- community is still working it out. A solved one (entry.solved) reads as
+	-- missing, like any other secret: red, "Not collected", and the collected
+	-- alert fires when the last step is done, which needs a missing reading first.
+	local function UnfinishedMystery(entry)
+		if entry.solved then
+			return false, "mystery"
+		end
+		return nil, "Reward unknown – in active investigation"
+	end
+
 	checkers.mystery = function(entry)
 		if entry.steps and #entry.steps > 0 then
 			-- A sequential chain is finished once its last step is: the earlier
@@ -653,7 +664,7 @@ do
 				if SC:GetChainProgress(entry.name, entry.steps) == #entry.steps then
 					return true, "mystery"
 				end
-				return nil, "Reward unknown – in active investigation"
+				return UnfinishedMystery(entry)
 			end
 			local allDone = true
 			for _, step in ipairs(entry.steps) do
@@ -666,7 +677,7 @@ do
 				return true, "mystery"
 			end
 		end
-		return nil, "Reward unknown – in active investigation"
+		return UnfinishedMystery(entry)
 	end
 
 	checkers.manual = function(entry)
