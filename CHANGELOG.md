@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.11
+
+- **Dawn Waker:** to loot Eluvi'tor you need the enchanted Ancient Hilt and
+  the items from the earlier steps in your bags.
+
 ## 2.2.10
 
 - **Dawn Waker:** the final step at Altairus does not need a 40-player raid
