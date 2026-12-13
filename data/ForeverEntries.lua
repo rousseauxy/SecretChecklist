@@ -237,7 +237,7 @@ SC.entries = {
 		  },
 		},
 		{ label = "Get the Night Watchman's Torch", questID = 98372, itemID = 280612, note = "From the slain Night Watch Guard in Duskwood (see the Night Watchman's Torch entry). Needed to reveal the Ancient Hilt (and several scavenger-hunt objects)." },
-		{ label = "The Ancient Hilt — Ruins of Ban'aethal", questID = 93161, note = "Use the Night Watchman's Torch at the Ruins of Ban'aethal on Zephras Isle to uncover the Ancient Hilt, then take it to Ealaane Nimbuswalker @ 65.94, 74.37.", waypoint = { mapID = 2521, x = 0.5813, y = 0.2406 } },
+		{ label = "The Ancient Hilt — Ruins of Ban'aethal", questID = 93161, note = "Use the Night Watchman's Torch at the Ruins of Ban'aethal on Zephras Isle to uncover the Ancient Hilt. Altairus roams nearby: wait until he is asleep before you go in. Then take it to Ealaane Nimbuswalker @ 65.94, 74.37.", waypoint = { mapID = 2521, x = 0.5813, y = 0.2406 } },
 		{ label = "Eluvi'ana — find the Ancient Skyborne Blade", questID = 97029, itemID = 276188, note = "The blade (item 264501) is in a small blue Ancient Sword somewhere on Zephras Isle; five spawn points are known. Bring it to Ealaane Nimbuswalker for Eluvi'ana.",
 		  waypoints = {
 			{ mapID = 2521, x = 0.476, y = 0.719, label = "Skyborne Blade (mountainside)" },
