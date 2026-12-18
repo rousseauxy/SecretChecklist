@@ -223,7 +223,7 @@ SC.entries = {
 	-- sequential: talking to NPCs leaves no trace and the globe, the cleansing
 	-- items and the Arcanum are used up later, so a done step vouches for
 	-- every step before it.
-	{ name = "Dawn Waker", kind = "mystery", sequential = true, solved = true,
+	{ name = "Dawn Waker", kind = "mystery", sequential = true, solved = true, requiredFor = { "Shen'dorei Wisp — Ancient Wisdom" },
 	  source = "Solved: restoring Eluvi'tor, a one-handed sword, also gives the Shen'dorei Wisp pet; Eluvi'ana comes earlier in the chain. The final step needs a larger group with a tank. The wisp gains Ancient Wisdom at night elf sites across Azeroth, so there may be more to find.",
 	  guideURL = "https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough",
 	  steps = {
@@ -269,6 +269,19 @@ SC.entries = {
 		-- earlier step done.
 		{ label = "Quel'Serrar — one Paladin or Warrior in the group", note = "One group member needs Quel'Serrar, from The Forging of Quel'Serrar in Dire Maul; a friend who already has it can come along instead. Datamining suggests Quel'Shalla from the Barrow Deeps raid works too; untested, because that raid's last part is timegated." },
 		{ label = "Forge Eluvi'tor — Altairus, Zephras Isle (group with a tank)", itemID = 284042, petItemID = 282291, note = "Altairus hits hard: bring a larger group with a tank. Do not pull him yet. One player places the bound Ancient Hilt in front of him; then pull. He melees for a few seconds, breathes once and flies away. While the breath hits the hilt, the player with Eluvi'ana and the player with Quel'Serrar each click the hilt to channel (about 10 seconds). Everyone who did every earlier step can then loot Eluvi'tor, but only with the enchanted Ancient Hilt and the items from the earlier steps in their bags; then the Shen'dorei Wisp lands in your bags.", waypoint = { mapID = 2521, x = 0.582, y = 0.246 } },
+	  },
+	},
+
+	-- Unsolved: the wisp from Dawn Waker gains Ancient Wisdom at old night elf
+	-- sites, and what that leads to is unknown. No quest flag is known, so the
+	-- second step never completes; with Wisp Watch installed it shows the
+	-- player's visited places (step.wispWatch).
+	{ name = "Shen'dorei Wisp — Ancient Wisdom", kind = "mystery", requires = { "Dawn Waker" },
+	  source = "Unsolved. The Shen'dorei Wisp from Dawn Waker gains Ancient Wisdom at old night elf sites across Azeroth; what happens once it has visited them all is unknown.",
+	  guideURL = "https://www.wowhead.com/forever/guide/dawn-waker-secret-walkthrough",
+	  steps = {
+		{ label = "Get the Shen'dorei Wisp", itemID = 282291, petItemID = 282291, note = "The reward for restoring Eluvi'tor at the end of Dawn Waker." },
+		{ label = "Gather Ancient Wisdom — night elf sites (in progress)", wispWatch = true, note = "With the wisp summoned, visit old night elf sites: places in Ashenvale, Azshara, Darkshore, Desolace, Dire Maul, the Hinterlands, Hyjal, the Eastern Plaguelands, Felwood, Feralas, Teldrassil, Winterspring and Zephras Isle are known so far. The community is still mapping them and the reward is unknown. The Wisp Watch addon tracks which places you have visited." },
 	  },
 	},
 
