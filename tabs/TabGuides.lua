@@ -898,6 +898,35 @@ function SC:BuildGuidesPanel(frame, L)
 		wpBtn:Hide()
 		np.wpBtn = wpBtn
 
+		-- Wisp Watch line (steps with wispWatch = true, only while the
+		-- Trailnotes Wisp Watch addon is loaded): places visited, click to open it.
+		local wwBtn = CreateFrame("Button", nil, np)
+		wwBtn:SetHeight(16)
+		local wwHL = wwBtn:CreateTexture(nil, "HIGHLIGHT")
+		wwHL:SetAllPoints()
+		wwHL:SetColorTexture(0.4, 0.78, 1, 0.08)
+		wwBtn:SetHighlightTexture(wwHL)
+		local wwIco = wwBtn:CreateTexture(nil, "ARTWORK")
+		wwIco:SetSize(14, 14)
+		wwIco:SetPoint("LEFT", wwBtn, "LEFT", 0, 0)
+		wwIco:SetTexture("Interface\\AddOns\\Trailnotes_WispWatch\\Media\\WispWatch")
+		local wwLbl = wwBtn:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+		wwLbl:SetPoint("LEFT", wwIco, "RIGHT", 3, 0)
+		wwLbl:SetPoint("RIGHT", wwBtn, "RIGHT", 0, 0)
+		wwLbl:SetJustifyH("LEFT")
+		wwLbl:SetWordWrap(false)
+		wwLbl:SetTextColor(0.4, 0.78, 1)
+		wwBtn.lbl = wwLbl
+		wwBtn:SetScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+			GameTooltip:SetText(L["GUIDES_WISPWATCH_OPEN"] or "Open Wisp Watch", 1, 1, 1)
+			GameTooltip:Show()
+		end)
+		wwBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+		wwBtn:SetScript("OnClick", function() SC:OpenWispWatch() end)
+		wwBtn:Hide()
+		np.wwBtn = wwBtn
+
 		-- Substep rows are created by GetSubstepRow below, the first time a step
 		-- displayed in this row actually has that many substeps.
 		np.substepRows      = {}
@@ -1176,6 +1205,7 @@ function SC:BuildGuidesPanel(frame, L)
 				if numSubs > 0 then panelH = panelH + subsH end
 				if np.itemBtn:IsShown() then panelH = panelH + 4 + 16 end
 				if np.wpBtn:IsShown() then panelH = panelH + 4 + 16 end
+				if np.wwBtn:IsShown() then panelH = panelH + 4 + 16 end
 				panelH = panelH + STEP_NOTE_PAD -- bottom breathing room
 				np:SetHeight(panelH)
 				np:ClearAllPoints()
@@ -1646,11 +1676,34 @@ function SC:BuildGuidesPanel(frame, L)
 				wpBtn.waypoints = nil
 				wpBtn:Hide()
 			end
+			-- Wisp Watch progress (nothing at all when that addon is not loaded)
+			local wwBtn = np.wwBtn
+			local wwVisited, wwTotal, wwHere
+			if step.wispWatch then
+				wwVisited, wwTotal, wwHere = SC:GetWispWatchProgress()
+			end
+			if wwVisited then
+				local text = (L["GUIDES_WISPWATCH_PROGRESS"] or "Wisp Watch: %d / %d Ancient Wisdom places visited")
+					:format(wwVisited, wwTotal)
+				if wwHere > 0 then
+					text = text .. "  " .. (L["GUIDES_WISPWATCH_HERE"] or "(%d left in this zone)"):format(wwHere)
+				end
+				wwBtn.lbl:SetText(text)
+				local wwAnchor = (wpBtn:IsShown() and wpBtn) or (itemBtn:IsShown() and itemBtn)
+					or (lastSubstepFrame or np.noteLbl)
+				wwBtn:ClearAllPoints()
+				wwBtn:SetPoint("TOPLEFT", wwAnchor, "BOTTOMLEFT", 0, -4)
+				wwBtn:SetPoint("RIGHT", np, "RIGHT", -6, 0)
+				wwBtn:Show()
+			else
+				wwBtn:Hide()
+			end
 			-- Show expand arrow only when there is something to reveal in the note panel
 			local hasNote = (step.note and step.note ~= "")
 					or (resolvedSubs and #resolvedSubs > 0)
 					or itemBtn:IsShown()
 					or wpBtn:IsShown()
+					or wwBtn:IsShown()
 			row.hasNote = hasNote
 			row.arrowLbl:SetShown(hasNote)
 			-- Always reset collapse state when loading a new entry

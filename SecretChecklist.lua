@@ -992,6 +992,36 @@ function SC:GetSubstepProgress(step)
 	end
 end
 
+-- Trailnotes Wisp Watch (WoW Forever) records which Ancient Wisdom places each
+-- character has visited. When it is loaded, the Dawn Waker guide shows that
+-- progress. Its functions are not a published API, so every call is guarded:
+-- if an update renames them, the line simply does not appear.
+local WISPWATCH_ADDON = "Trailnotes_WispWatch"
+
+local function WispWatch()
+	if not (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(WISPWATCH_ADDON)) then return nil end
+	local ww = _G.WW
+	if type(ww) ~= "table" then return nil end
+	return ww
+end
+
+-- -> visited, total, unvisited places in the current zone; nil when unavailable.
+function SC:GetWispWatchProgress()
+	local ww = WispWatch()
+	if not ww or type(ww.VisitProgress) ~= "function" then return nil end
+	local ok, visited, total, here = pcall(ww.VisitProgress)
+	if not ok or type(visited) ~= "number" or type(total) ~= "number" or total <= 0 then return nil end
+	return visited, total, (type(here) == "table" and #here or 0)
+end
+
+function SC:OpenWispWatch()
+	local ww = WispWatch()
+	local ui = ww and ww.UI
+	if type(ui) == "table" and type(ui.Toggle) == "function" then
+		pcall(ui.Toggle)
+	end
+end
+
 SLASH_SECRETCHECKLIST1 = "/secrets"
 SLASH_SECRETCHECKLIST2 = "/secretchecklist"
 -- Only "options"/"settings" and the bare command were ever documented; the rest
