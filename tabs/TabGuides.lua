@@ -1678,17 +1678,10 @@ function SC:BuildGuidesPanel(frame, L)
 			end
 			-- Wisp Watch progress (nothing at all when that addon is not loaded)
 			local wwBtn = np.wwBtn
-			local wwVisited, wwTotal, wwHere
-			if step.wispWatch then
-				wwVisited, wwTotal, wwHere = SC:GetWispWatchProgress()
-			end
+			local wwVisited = step.wispWatch and SC:GetWispWatchVisited()
 			if wwVisited then
-				local text = (L["GUIDES_WISPWATCH_PROGRESS"] or "Wisp Watch: %d / %d Ancient Wisdom places visited")
-					:format(wwVisited, wwTotal)
-				if wwHere > 0 then
-					text = text .. "  " .. (L["GUIDES_WISPWATCH_HERE"] or "(%d left in this zone)"):format(wwHere)
-				end
-				wwBtn.lbl:SetText(text)
+				wwBtn.lbl:SetText((L["GUIDES_WISPWATCH_PROGRESS"] or "Wisp Watch: %d Ancient Wisdom places visited")
+					:format(wwVisited))
 				local wwAnchor = (wpBtn:IsShown() and wpBtn) or (itemBtn:IsShown() and itemBtn)
 					or (lastSubstepFrame or np.noteLbl)
 				wwBtn:ClearAllPoints()

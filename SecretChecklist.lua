@@ -992,34 +992,39 @@ function SC:GetSubstepProgress(step)
 	end
 end
 
--- Trailnotes Wisp Watch (WoW Forever) records which Ancient Wisdom places each
--- character has visited. When it is loaded, the Dawn Waker guide shows that
--- progress. Its functions are not a published API, so every call is guarded:
--- if an update renames them, the line simply does not appear.
+-- Wisp Watch (Trailnotes_WispWatch, optional): shows its visited places under a
+-- step with wispWatch = true. The addon keeps its own table private, so only two
+-- public things are used, both read-only or the player's own click: its saved
+-- per-character visits (TrailnotesWispWatchCharDB.visited, keys
+-- "zone|place|x,y") and its slash command. The number of known places is private,
+-- so there is no total to show.
 local WISPWATCH_ADDON = "Trailnotes_WispWatch"
 
-local function WispWatch()
-	if not (C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(WISPWATCH_ADDON)) then return nil end
-	local ww = _G.WW
-	if type(ww) ~= "table" then return nil end
-	return ww
+local function WispWatchLoaded()
+	return C_AddOns and C_AddOns.IsAddOnLoaded and C_AddOns.IsAddOnLoaded(WISPWATCH_ADDON) and true or false
 end
 
--- -> visited, total, unvisited places in the current zone; nil when unavailable.
-function SC:GetWispWatchProgress()
-	local ww = WispWatch()
-	if not ww or type(ww.VisitProgress) ~= "function" then return nil end
-	local ok, visited, total, here = pcall(ww.VisitProgress)
-	if not ok or type(visited) ~= "number" or type(total) ~= "number" or total <= 0 then return nil end
-	return visited, total, (type(here) == "table" and #here or 0)
+-- -> number of places visited on this character; nil when Wisp Watch is not loaded.
+function SC:GetWispWatchVisited()
+	if not WispWatchLoaded() then return nil end
+	local db = _G.TrailnotesWispWatchCharDB
+	local visited = type(db) == "table" and db.visited
+	if type(visited) ~= "table" then return 0 end -- nothing visited yet
+	-- Some places are listed twice with different coordinates: count them once.
+	local seen, count = {}, 0
+	for key in pairs(visited) do
+		local place = type(key) == "string" and key:match("^[^|]+|[^|]+")
+		if place and not seen[place] then
+			seen[place] = true
+			count = count + 1
+		end
+	end
+	return count
 end
 
 function SC:OpenWispWatch()
-	local ww = WispWatch()
-	local ui = ww and ww.UI
-	if type(ui) == "table" and type(ui.Toggle) == "function" then
-		pcall(ui.Toggle)
-	end
+	local handler = WispWatchLoaded() and SlashCmdList and SlashCmdList["TRAILNOTESWISPWATCH"]
+	if type(handler) == "function" then pcall(handler, "") end
 end
 
 SLASH_SECRETCHECKLIST1 = "/secrets"
