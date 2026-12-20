@@ -103,10 +103,8 @@ L["GUIDES_MINDSEEKER_REQ"]  = "(%d / %d secrets)"
 L["GUIDES_RANK_REQ"]        = "(Rank %d / %s)"
 L["GUIDES_SET_WAYPOINT"]    = "Set Waypoint"
 L["GUIDES_SET_ALL_WAYPOINTS"] = "Set All Waypoints"
--- Only shown when the Trailnotes Wisp Watch addon is installed. %d visited, %d total.
-L["GUIDES_WISPWATCH_PROGRESS"] = "Wisp Watch: %d / %d Ancient Wisdom places visited"
--- %d is how many of those places in the player's current zone are not visited yet.
-L["GUIDES_WISPWATCH_HERE"]     = "(%d left in this zone)"
+-- Only shown when the Trailnotes Wisp Watch addon is installed. %d is how many places this character visited.
+L["GUIDES_WISPWATCH_PROGRESS"] = "Wisp Watch: %d Ancient Wisdom places visited"
 L["GUIDES_WISPWATCH_OPEN"]     = "Open Wisp Watch"
 L["GUIDES_WAYPOINT_UNSUPPORTED"] = "Blizzard's waypoint system does not support that location. Install TomTom for waypoints there."
 -- %d is how many waypoints the step has.
