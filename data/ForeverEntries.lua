@@ -57,6 +57,18 @@ SC.entries = {
 	},
 
 	-- ------------------------------------------------
+	-- PETS
+	-- ------------------------------------------------
+	-- Species ids read in game with C_PetJournal.GetPetInfoByItemID (2026-12-22).
+	{ name = "Musical Gustjumper", kind = "pet", speciesID = 5005, itemID = 268109,
+	  source = "Sing to a frog at a waterfall on Zephras Isle and it joins you.",
+	  guideURL = "https://www.wowhead.com/forever/news/how-to-get-the-new-musical-gustjumper-pet-in-wow-forever-383087",
+	  steps = {
+		{ label = "/sing to a Musical Gustjumper — Zephras Isle", itemID = 268109, speciesID = 5005, note = "Take the road south from Thendal Village, then cross the field to the top of the waterfall; the path below it is too far. The frogs sit on a rock there, and the log gets you close. Target one and /sing: it sings back and the group vanishes. Click the single frog that appears on the log to get the pet. Doable at any level.", waypoint = { mapID = 2521, x = 0.515, y = 0.723 } },
+	  },
+	},
+
+	-- ------------------------------------------------
 	-- QUESTS
 	-- ------------------------------------------------
 	-- The Cozy Sleeping Bag is an ordinary item here, not a toy, so the entry
