@@ -24,7 +24,7 @@ local KNOWN_KINDS = {
 -- The id each kind needs before its status can be resolved at all.
 local REQUIRED_ID = {
 	mount       = { "mountID", "itemID" },
-	pet         = { "speciesID" },
+	pet         = { "speciesID", "petItemID" },
 	toy         = { "itemID" },
 	achievement = { "achievementID" },
 	quest       = { "questID", "questIDs" },

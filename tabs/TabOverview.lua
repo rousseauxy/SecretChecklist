@@ -207,6 +207,15 @@ function SC:BuildOverviewPanel(frame, L)
 						collected and 0 or 1, collected and 1 or 0, 0
 					)
 				end
+				if success and not entry.speciesID and entry.petItemID then
+					local collected = SC:IsPetFromItemOwned(entry.petItemID)
+					if collected ~= nil then
+						GameTooltip:AddLine(
+							collected and (L["TOOLTIP_COLLECTED"] or "Collected") or (L["TOOLTIP_NOT_COLLECTED"] or "Not collected"),
+							collected and 0 or 1, collected and 1 or 0, 0
+						)
+					end
+				end
 				if not success and entry.speciesID and C_PetJournal and C_PetJournal.GetPetInfoBySpeciesID then
 					local speciesName, _, _, _, sourceText, description = C_PetJournal.GetPetInfoBySpeciesID(entry.speciesID)
 					if speciesName then

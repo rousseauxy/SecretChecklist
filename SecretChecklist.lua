@@ -524,6 +524,11 @@ do
 		end
 
 		if type(entry.speciesID) ~= "number" then
+			-- petItemID: the species id is not published (Forever), so it is
+			-- resolved from the item that teaches the pet.
+			if entry.petItemID then
+				return SC:IsPetFromItemOwned(entry.petItemID), "pet"
+			end
 			return nil, "Pet missing speciesID."
 		end
 		if not C_PetJournal.GetNumCollectedInfo then
