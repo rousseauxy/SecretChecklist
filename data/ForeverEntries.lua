@@ -279,8 +279,23 @@ SC.entries = {
 		-- No questID: a group member may have forged Quel'Serrar long before the
 		-- rest of the chain, and in a sequential chain that would mark every
 		-- earlier step done.
-		{ label = "Quel'Serrar — one Paladin or Warrior in the group", note = "One group member needs Quel'Serrar, from The Forging of Quel'Serrar in Dire Maul; a friend who already has it can come along instead. Quel'Shalla, the Perfect Darkness, from the Barrow Deeps raid works too." },
+		{ label = "Quel'Serrar — one Paladin or Warrior in the group", note = "One group member needs Quel'Serrar, from The Forging of Quel'Serrar in Dire Maul; a friend who already has it can come along instead. Quel'Shalla, the Perfect Darkness, from the Barrow Deeps raid works too (see its own entry)." },
 		{ label = "Forge Eluvi'tor — Altairus, Zephras Isle (group with a tank)", itemID = 284042, petItemID = 282291, note = "Altairus hits hard: bring a larger group with a tank. Do not pull him yet. One player places the bound Ancient Hilt in front of him; then pull. He melees for a few seconds, breathes once and flies away. While the breath hits the hilt, the player with Eluvi'ana and the player with Quel'Serrar each click the hilt to channel (about 10 seconds). Everyone who did every earlier step can then loot Eluvi'tor, but only with the enchanted Ancient Hilt and the items from the earlier steps in their bags; then the Shen'dorei Wisp lands in your bags.", waypoint = { mapID = 2521, x = 0.582, y = 0.246 } },
+	  },
+	},
+
+	-- Tracked by the last of four quests that are all named The Darkened Glaive
+	-- (97269, 96769, 97272, 97273). The glaive is swapped for Quel'Shalla at the
+	-- end, so the chain is sequential to keep the earlier steps done.
+	{ name = "Quel'Shalla, the Perfect Darkness", kind = "quest", questID = 97273, itemID = 276786, sequential = true,
+	  source = "Level 60 raid secret: a one-handed sword that looks like a glaive. Sonya's Darkened Glaive from the Barrow Deeps raid starts a hidden quest chain, which ends at the raid's secret last boss. It can take the place of Quel'Serrar in Dawn Waker.",
+	  guideURL = "https://www.wowhead.com/forever/guide/quel-shalla-secret-walkthrough",
+	  steps = {
+		{ label = "Sonya's Darkened Glaive — Sonya Darkhallow, Barrow Deeps", itemID = 269027, note = "Raid drop, probably not guaranteed. Sonya is behind a locked door: someone in the raid needs the Brooch of the Wardens from The Watchers." },
+		{ label = "Show the glaive to Maerion Thaelemaches — Hyjal", note = "Equip the glaive before you talk to him: he only has something new to say while you wield it. He sends you to Lorekeeper Lydros.", waypoint = { mapID = 2482, x = 0.536, y = 0.334 } },
+		{ label = "Let Lorekeeper Lydros study the glaive — Dire Maul library", questID = 97269, note = "He breaks off his study and sends you straight back to Maerion." },
+		{ label = "Return to Maerion Thaelemaches", questID = 97272, note = "Two short quests in a row: tell him what Lydros found, then hear what needs to be done.", waypoint = { mapID = 2482, x = 0.536, y = 0.334 } },
+		{ label = "Empower the glaive and kill Umbrinoth — Barrow Deeps", questID = 97273, itemID = 276786, note = "Umbrinoth is the raid's secret last boss: after defeating Sonya Darkhallow, cast a resurrection spell on her and she opens the way. Keep the glaive equipped and use it against Umbrinoth's minions to charge it, then kill Umbrinoth. Whether one fight is enough to charge it is not confirmed." },
 	  },
 	},
 
