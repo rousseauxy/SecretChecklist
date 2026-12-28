@@ -1,14 +1,10 @@
-# 2.3.0
+# 2.4.0
 
-- **New secret: Musical Gustjumper**, a frog pet on Zephras Isle. Sing to it
-  with /sing and it joins you.
-- **New mystery: the Shen'dorei Wisp and its Ancient Wisdom.** The wisp from
-  Dawn Waker reacts at old night elf sites across Azeroth, and nobody knows yet
-  what that leads to. If you use the Wisp Watch addon, the entry shows how many
-  of its places you have visited; click the line to open Wisp Watch.
-- **Dawn Waker:** wait until Altairus is asleep before you go in for the
-  Ancient Hilt.
-- **Dawn Waker:** Quel'Shalla from the Barrow Deeps raid works in the final
-  step too, instead of Quel'Serrar.
+- **New secret: Quel'Shalla, the Perfect Darkness**, a level 60 sword in WoW:
+  Forever that looks like a glaive. It starts with Sonya's Darkened Glaive from
+  the Barrow Deeps raid and ends at the raid's secret last boss. The steps tick
+  off as you finish the quests, and the sword can take the place of Quel'Serrar
+  in Dawn Waker.
+- Marked as compatible with patch 12.2.0.
 
 Full history: https://github.com/rousseauxy/SecretChecklist/blob/main/CHANGELOG.md
